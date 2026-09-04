@@ -8,16 +8,19 @@
     :root {
       --ink: #17201b;
       --muted: #667169;
-      --line: #d9e1dc;
-      --paper: #fbfcf8;
-      --soft: #eef5ef;
+      --line: #d6dfda;
+      --paper: #f3f6f4;
+      --soft: #e8f2ed;
       --mint: #2f7d61;
       --mint-dark: #1f5a46;
+      --rail: #2f594b;
+      --rail-deep: #284b40;
+      --mint-light: #9bd6b8;
       --amber: #c98723;
       --coral: #b65045;
       --blue: #2d6d91;
       --white: #ffffff;
-      --shadow: 0 12px 32px rgba(28, 52, 42, .10);
+      --shadow: 0 8px 24px rgba(28, 52, 42, .08);
       --radius: 8px;
     }
 
@@ -50,16 +53,17 @@
     }
 
     .rail {
-      background: #10271f;
+      background: var(--rail);
       color: #f7fff9;
-      padding: 28px 22px;
+      padding: 24px 20px;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 18px;
+      border-right: 1px solid rgba(255, 255, 255, .12);
     }
 
     .brand {
@@ -79,12 +83,12 @@
     }
 
     .rail-visual {
-      flex: 0 0 146px;
-      height: 146px;
+      flex: 0 0 126px;
+      height: 126px;
       margin: -4px 0;
       overflow: hidden;
       border-radius: var(--radius);
-      background: #10271f;
+      background: var(--rail);
     }
 
     .rail-visual img {
@@ -93,6 +97,7 @@
       height: 100%;
       object-fit: contain;
       object-position: center;
+      transform: scale(1.16);
     }
 
     .module-switch {
@@ -104,7 +109,7 @@
       display: block;
       border: 1px solid rgba(255, 255, 255, .14);
       border-radius: var(--radius);
-      padding: 9px 11px;
+      padding: 8px 10px 8px 12px;
       color: rgba(247, 255, 249, .72);
       text-decoration: none;
       font-size: 12px;
@@ -113,8 +118,13 @@
     .module-switch a:hover,
     .module-switch a.active {
       color: #fff;
-      background: rgba(255, 255, 255, .11);
-      border-color: rgba(255, 255, 255, .24);
+      background: rgba(255, 255, 255, .14);
+      border-color: rgba(255, 255, 255, .30);
+    }
+
+    .module-switch a.active {
+      border-left: 4px solid var(--mint-light);
+      padding-left: 9px;
     }
 
     .module-switch a b {
@@ -125,9 +135,16 @@
 
     .progress-box {
       border: 1px solid rgba(255, 255, 255, .16);
-      background: rgba(255, 255, 255, .06);
+      background: rgba(20, 48, 39, .20);
       border-radius: var(--radius);
       padding: 15px;
+    }
+
+    .progress-note {
+      display: block;
+      margin-top: 8px;
+      color: rgba(247, 255, 249, .62);
+      font-size: 11px;
     }
 
     .progress-top {
@@ -149,7 +166,7 @@
       display: block;
       height: 100%;
       width: 0%;
-      background: #79c79d;
+      background: var(--mint-light);
       transition: width .25s ease;
     }
 
@@ -170,7 +187,7 @@
     .nav button.active,
     .nav button:hover {
       color: #ffffff;
-      background: rgba(255, 255, 255, .11);
+      background: rgba(255, 255, 255, .15);
     }
 
     .rail-note {
@@ -182,7 +199,7 @@
     }
 
     main {
-      padding: 30px;
+      padding: 28px 32px 44px;
       display: grid;
       gap: 20px;
       align-content: start;
@@ -193,6 +210,7 @@
       justify-content: space-between;
       gap: 20px;
       align-items: flex-start;
+      padding-bottom: 4px;
     }
 
     .title-block {
@@ -208,7 +226,7 @@
 
     h1 {
       margin: 0 0 10px;
-      font-size: 34px;
+      font-size: 32px;
       line-height: 1.16;
       letter-spacing: 0;
     }
@@ -223,15 +241,16 @@
       min-width: 220px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: var(--shadow);
+      background: #f1f7fa;
+      border-color: #d4e2e9;
+      box-shadow: 0 6px 18px rgba(37, 88, 116, .08);
       padding: 16px;
     }
 
     .status-card b {
       display: block;
       font-size: 26px;
-      color: var(--mint-dark);
+      color: var(--blue);
     }
 
     .status-card span {
@@ -240,7 +259,7 @@
     }
 
     .tabs {
-      display: flex;
+      display: none;
       gap: 8px;
       flex-wrap: wrap;
       border-bottom: 1px solid var(--line);
@@ -249,6 +268,40 @@
 
     .tabs-guide {
       display: none;
+    }
+
+    .desktop-stepbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 11px 0;
+    }
+
+    .step-context {
+      display: grid;
+      gap: 2px;
+    }
+
+    .step-context span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .step-context b {
+      font-size: 15px;
+    }
+
+    .step-next {
+      border: 1px solid #b9d2c6;
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      color: var(--mint-dark);
+      background: #fff;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(28, 52, 42, .06);
     }
 
     .tabs button {
@@ -301,7 +354,8 @@
       border: 1px solid var(--line);
       background: #fff;
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 17px 18px;
+      box-shadow: 0 2px 8px rgba(28, 52, 42, .035);
     }
 
     .note-block h3 {
@@ -381,7 +435,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px;
+      padding: 19px;
     }
 
     .card h2,
@@ -391,7 +445,7 @@
     }
 
     .card h2 {
-      font-size: 22px;
+      font-size: 20px;
     }
 
     .card h3 {
@@ -1160,8 +1214,9 @@
       justify-content: space-between;
       gap: 16px;
       padding: 14px 16px;
-      background: #f1f5f2;
+      background: #eff5f7;
       border-bottom: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
     }
 
     .report-head b {
@@ -1218,6 +1273,7 @@
       border-radius: var(--radius);
       background: #fff;
       padding: 14px;
+      box-shadow: 0 3px 12px rgba(28, 52, 42, .045);
     }
 
     .lab-question h3 {
@@ -1275,10 +1331,35 @@
     }
 
     .report-summary {
+      display: none;
       border-left: 4px solid var(--blue);
       background: #f2f8fb;
       padding: 14px;
       border-radius: var(--radius);
+    }
+
+    .report-summary.revealed {
+      display: block;
+    }
+
+    .report-progress,
+    .unit-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .report-progress {
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    .locked-content {
+      border: 1px dashed #b9c8bf;
+      border-radius: var(--radius);
+      padding: 12px;
+      color: var(--muted);
+      background: #f7f9f7;
+      font-size: 13px;
     }
 
     .report-summary b {
@@ -1442,6 +1523,7 @@
     .primary {
       color: #fff;
       background: var(--mint);
+      box-shadow: 0 4px 12px rgba(47, 125, 97, .16);
     }
 
     .primary:hover {
@@ -1455,7 +1537,7 @@
     }
 
     .coach {
-      background: #17201b;
+      background: var(--rail-deep);
       color: #fff;
       border-radius: var(--radius);
       padding: 16px;
@@ -1482,7 +1564,7 @@
       display: grid;
       gap: 7px;
       align-content: start;
-      min-height: 128px;
+      min-height: 112px;
       padding: 13px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -1500,6 +1582,19 @@
       border: 2px solid var(--mint);
       background: #f1f8f4;
       padding: 12px;
+      box-shadow: 0 6px 16px rgba(47, 125, 97, .10);
+    }
+
+    .case-select:nth-child(2) {
+      border-top: 3px solid var(--coral);
+    }
+
+    .case-select:nth-child(3) {
+      border-top: 3px solid var(--amber);
+    }
+
+    .case-select:nth-child(4) {
+      border-top: 3px solid var(--blue);
     }
 
     .case-select.complete::after {
@@ -1669,7 +1764,7 @@
 
     .record-head {
       padding: 14px;
-      background: #17201b;
+      background: var(--rail-deep);
       color: #fff;
     }
 
@@ -1785,7 +1880,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 14px;
-      min-height: 300px;
+      min-height: 260px;
       display: grid;
       gap: 10px;
       align-content: start;
@@ -1819,6 +1914,70 @@
       background: #fff;
     }
 
+    .chat-compose {
+      margin-top: 12px;
+    }
+
+    .chat-round {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .chat-compose textarea {
+      min-height: 76px;
+    }
+
+    .better-lines {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .better-lines div {
+      border-left: 3px solid var(--mint-light);
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, .08);
+      font-size: 12px;
+    }
+
+    .review-form,
+    .wrongbook-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .review-prompt label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .review-prompt textarea {
+      min-height: 70px;
+    }
+
+    .wrongbook-item {
+      border-left: 4px solid var(--coral);
+      background: #fff7f5;
+      padding: 11px 12px;
+      border-radius: var(--radius);
+    }
+
+    .wrongbook-item b,
+    .wrongbook-item span {
+      display: block;
+    }
+
+    .wrongbook-item span {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
     .score-list {
       display: grid;
       gap: 10px;
@@ -1841,7 +2000,7 @@
     .score-line span {
       display: block;
       height: 100%;
-      background: #79c79d;
+      background: var(--mint-light);
     }
 
     .checklist {
@@ -1884,7 +2043,7 @@
       }
 
       .nav {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        display: none;
       }
 
       main {
@@ -1935,26 +2094,45 @@
 
     @media (max-width: 560px) {
       .rail {
-        padding: 18px 16px;
-        gap: 14px;
+        padding: 14px 15px;
+        gap: 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 104px;
+        align-items: center;
+      }
+
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+      }
+
+      .brand strong {
+        font-size: 20px;
       }
 
       .rail-visual {
-        flex-basis: 156px;
-        width: 100%;
-        height: 156px;
+        grid-column: 2;
+        grid-row: 1;
+        width: 104px;
+        height: 86px;
         margin: 0;
       }
 
       .module-switch {
+        grid-column: 1 / -1;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
+        gap: 5px;
       }
 
       .module-switch a {
-        min-height: 68px;
-        padding: 8px;
+        min-height: 52px;
+        padding: 7px 8px;
         font-size: 11px;
+      }
+
+      .module-switch a.active {
+        padding-left: 6px;
       }
 
       .module-switch a b {
@@ -1962,7 +2140,16 @@
       }
 
       .progress-box {
-        padding: 12px;
+        grid-column: 1 / -1;
+        padding: 9px 11px;
+      }
+
+      .progress-top {
+        margin-bottom: 6px;
+      }
+
+      .progress-note {
+        margin-top: 5px;
       }
 
       .nav {
@@ -1970,13 +2157,41 @@
       }
 
       .rail-note {
-        margin-top: 0;
-        padding-top: 10px;
-        font-size: 11px;
+        display: none;
+      }
+
+      main {
+        padding: 17px 15px 36px;
+        gap: 14px;
+      }
+
+      .topbar {
+        gap: 12px;
       }
 
       h1 {
-        font-size: 26px;
+        font-size: 25px;
+        margin-bottom: 7px;
+      }
+
+      .lead {
+        font-size: 14px;
+      }
+
+      .status-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 58px;
+        padding: 10px 13px;
+      }
+
+      .status-card b {
+        font-size: 23px;
+      }
+
+      .status-card span {
+        text-align: right;
       }
 
       .tabs {
@@ -1985,6 +2200,10 @@
         gap: 7px;
         overflow: visible;
         padding-bottom: 12px;
+      }
+
+      .desktop-stepbar {
+        display: none;
       }
 
       .tabs-guide {
@@ -2005,8 +2224,8 @@
       .tabs button {
         width: 100%;
         min-width: 0;
-        height: 48px;
-        min-height: 48px;
+        height: 44px;
+        min-height: 44px;
         padding: 6px 4px;
         border-radius: var(--radius);
         font-size: 12px;
@@ -2080,6 +2299,11 @@
         grid-template-columns: 1fr;
       }
 
+      .card,
+      .note-block {
+        padding: 15px;
+      }
+
       .tree-branches::before,
       .tree-path::before {
         display: none;
@@ -2123,7 +2347,7 @@
       </div>
 
       <figure class="rail-visual">
-        <img src="vet-companions.png" alt="一只金色幼犬与一只灰白虎斑猫并肩坐着">
+        <img src="vet-companions.png?v=2" alt="一只金色幼犬与一只灰白虎斑猫并肩坐着">
       </figure>
 
       <div class="module-switch" aria-label="课程切换">
@@ -2135,10 +2359,11 @@
 
       <div class="progress-box">
         <div class="progress-top">
-          <span>当前进度</span>
+          <span>训练进度</span>
           <b id="progressText">0%</b>
         </div>
         <div class="meter"><span id="progressBar"></span></div>
+        <span class="progress-note">本机进度 · 按完成关卡计算</span>
       </div>
 
       <nav class="nav" aria-label="模块导航">
@@ -2159,14 +2384,22 @@
     <main>
       <section class="topbar">
         <div class="title-block">
-          <div class="eyebrow">猫下泌尿道综合征 FLUTD · 基础班</div>
-          <h1>先学会 FLUTD 的知识框架，再进入病例训练</h1>
-          <p class="lead">这个基础班先把猫下泌尿道症状、尿闭急症、常见病因、诊断路径和复发管理系统讲清楚，再用闯关和宠主模拟训练临床表达。</p>
+          <div id="taskEyebrow" class="eyebrow">学习笔记 · 1/7</div>
+          <h1 id="taskTitle">建立 FLUTD 的知识框架</h1>
+          <p id="taskLead" class="lead">先理解症状集合、尿闭急症、常见病因与证据边界，再进入病例训练。</p>
         </div>
         <div class="status-card">
           <b id="bestScore">未完成</b>
           <span>递进病例完成度</span>
         </div>
+      </section>
+
+      <section class="desktop-stepbar" aria-label="当前学习环节">
+        <div class="step-context">
+          <span id="currentStepLabel">当前环节 1/7</span>
+          <b id="currentStepName">学习笔记</b>
+        </div>
+        <button id="nextSection" class="step-next">下一步：临床路径</button>
       </section>
 
       <section class="tabs" aria-label="内容分区">
@@ -2418,7 +2651,8 @@
 
             <article class="card">
               <h2>宠主解释模板</h2>
-              <p>我理解您想先开药、节省时间和费用。但公猫如果尿不出来，可能不是普通炎症，而是尿道阻塞。这个情况拖延后可能影响肾功能和电解质，严重时会危及生命。所以第一步要先确认膀胱和排尿情况，必要时评估尿液、肾功能和电解质。</p>
+              <div id="ownerTemplateLocked" class="locked-content">完成“宠主模拟”的 3 轮沟通后解锁。先独立组织语言，避免直接照抄范文。</div>
+              <p id="ownerTemplateContent" hidden>我理解您想先开药、节省时间和费用。但公猫如果尿不出来，可能不是普通炎症，而是尿道阻塞。这个情况拖延后可能影响肾功能和电解质，严重时会危及生命。所以第一步要先确认膀胱和排尿情况，必要时评估尿液、肾功能和电解质。</p>
             </article>
 
             <article class="card">
@@ -2431,6 +2665,8 @@
                 <li>AAFP/ISFM：猫环境需求和压力管理资料</li>
               </ul>
             </article>
+
+            <button id="completeOverview" class="primary">标记学习笔记已读</button>
           </aside>
         </div>
       </section>
@@ -2720,7 +2956,7 @@
             <article class="report-sheet" aria-label="病例 A 模拟化验报告">
               <div class="report-head">
                 <div><b>尿液分析</b><span>样本：膀胱穿刺 · 新鲜样本</span></div>
-                <div><b>血液生化</b><span>教学模拟参考区间</span></div>
+                <div><b>血液生化</b><span>教学单位 / 本院单位请以仪器报告为准</span></div>
               </div>
               <table class="report-table">
                 <thead><tr><th>项目</th><th>结果</th><th>参考/说明</th><th>标记</th></tr></thead>
@@ -2740,35 +2976,36 @@
             </article>
 
             <div class="lab-coach">
-              <article class="lab-question" data-feedback="血尿证据明确，但白细胞不高、沉渣未见细菌，现有结果不支持直接诊断细菌性膀胱炎。FIC、尿石及其他非感染性炎症仍需结合病史和影像鉴别。">
+              <article class="lab-question" data-question-id="A1" data-error-tag="证据不足" data-feedback="血尿证据明确，但白细胞不高、沉渣未见细菌，现有结果不支持直接诊断细菌性膀胱炎。FIC、尿石及其他非感染性炎症仍需结合病史和影像鉴别。">
                 <h3>1. 这份报告最稳妥的第一结论是？</h3>
                 <div class="lab-options">
                   <button class="lab-option" data-correct="false">已经确诊细菌性尿路感染</button>
                   <button class="lab-option" data-correct="true">存在明显血尿，但感染证据不足</button>
-                  <button class="lab-option" data-correct="false">尿检完全正常</button>
+                  <button class="lab-option" data-correct="false">先按细菌性膀胱炎经验用药，再看是否复发</button>
                 </div>
                 <div class="lab-feedback"></div>
               </article>
 
-              <article class="lab-question" data-feedback="结晶说明尿中存在晶体，不等于已经形成影像可见尿石，更不能单凭结晶决定治疗。应结合新鲜样本、症状和影像。">
+              <article class="lab-question" data-question-id="A2" data-error-tag="证据外推" data-feedback="结晶说明尿中存在晶体，不等于已经形成影像可见尿石，更不能单凭结晶决定治疗。应结合新鲜样本、症状和影像。">
                 <h3>2. “少量磷酸铵镁结晶”说明什么？</h3>
                 <div class="lab-options">
                   <button class="lab-option" data-correct="false">已经确诊膀胱结石</button>
                   <button class="lab-option" data-correct="true">提示结晶环境，需要结合影像和病史</button>
-                  <button class="lab-option" data-correct="false">证明尿道一定被堵住</button>
+                  <button class="lab-option" data-correct="false">可先按鸟粪石方案处理，影像留到复发时再做</button>
                 </div>
                 <div class="lab-feedback"></div>
               </article>
 
-              <article class="lab-question" data-feedback="这是一个相对稳定的非阻塞性病例框架。FIC 可以列为工作方向，但它仍是排除性诊断；必要影像用于排除尿石，培养是否需要取决于年龄、复发、风险因素和临床怀疑。">
+              <article class="lab-question" data-question-id="A3" data-error-tag="诊断过早" data-feedback="这是一个相对稳定的非阻塞性病例框架。FIC 可以列为工作方向，但它仍是排除性诊断；必要影像用于排除尿石，培养是否需要取决于年龄、复发、风险因素和临床怀疑。">
                 <h3>3. 下一步最合适的表述是？</h3>
                 <div class="lab-options">
                   <button class="lab-option" data-correct="true">考虑非阻塞性下泌尿道炎症，继续排除尿石与感染</button>
                   <button class="lab-option" data-correct="false">看到应激史即可确诊 FIC</button>
-                  <button class="lab-option" data-correct="false">肾指标正常，所以不需要任何后续判断</button>
+                  <button class="lab-option" data-correct="false">先按 FIC 处理，只有治疗失败时才排除尿石</button>
                 </div>
                 <div class="lab-feedback"></div>
               </article>
+              <div class="report-progress" data-report-progress="reportA">本报告完成 0/3 · 完成后显示标准小结</div>
             </div>
           </div>
           <article class="report-summary">
@@ -2786,7 +3023,7 @@
             <article class="report-sheet" aria-label="病例 B 模拟化验报告">
               <div class="report-head">
                 <div><b>急诊血液生化 / 电解质</b><span>静脉血 · 床旁检测</span></div>
-                <div><b>优先任务</b><span>判断阻塞后的全身影响</span></div>
+                <div><b>优先任务</b><span>教学单位 / 本院单位请以仪器报告为准</span></div>
               </div>
               <table class="report-table">
                 <thead><tr><th>项目</th><th>结果</th><th>模拟参考区间</th><th>标记</th></tr></thead>
@@ -2803,17 +3040,17 @@
             </article>
 
             <div class="lab-coach">
-              <article class="lab-question" data-feedback="病例史、膀胱体检和氮质血症/高钾共同形成强烈的尿道阻塞证据链。当前优先级是急症稳定性、心电风险和解除阻塞，而不是先给 FIC 定性。">
+              <article class="lab-question" data-question-id="B1" data-error-tag="危险分层" data-feedback="病例史、膀胱体检和氮质血症/高钾共同形成强烈的尿道阻塞证据链。当前优先级是急症稳定性、心电风险和解除阻塞，而不是先给 FIC 定性。">
                 <h3>1. 这组结果首先提示什么？</h3>
                 <div class="lab-options">
-                  <button class="lab-option" data-correct="false">普通膀胱炎，可回家观察</button>
+                  <button class="lab-option" data-correct="false">先按膀胱炎镇痛补液，数小时后复查能否排尿</button>
                   <button class="lab-option" data-correct="true">阻塞相关肾后性氮质血症和高钾风险</button>
-                  <button class="lab-option" data-correct="false">单纯饮水少</button>
+                  <button class="lab-option" data-correct="false">更像原发肾病急性加重，先完成肾病分期</button>
                 </div>
                 <div class="lab-feedback"></div>
               </article>
 
-              <article class="lab-question" data-feedback="高钾尤其需要重视，因为它可能影响心脏电活动。心率偏慢并不代表病情轻，反而要结合心电监护和患者稳定性快速升级。">
+              <article class="lab-question" data-question-id="B2" data-error-tag="危险分层" data-feedback="高钾尤其需要重视，因为它可能影响心脏电活动。心率偏慢并不代表病情轻，反而要结合心电监护和患者稳定性快速升级。">
                 <h3>2. 哪个结果最直接改变急症优先级？</h3>
                 <div class="lab-options">
                   <button class="lab-option" data-correct="false">总蛋白轻度升高</button>
@@ -2823,7 +3060,7 @@
                 <div class="lab-feedback"></div>
               </article>
 
-              <article class="lab-question" data-feedback="肾指标在解除阻塞和纠正灌注后可能明显改善，因此此刻应先写“阻塞相关肾后性氮质血症”。是否合并原发肾病，需要后续趋势和其他证据。">
+              <article class="lab-question" data-question-id="B3" data-error-tag="证据外推" data-feedback="肾指标在解除阻塞和纠正灌注后可能明显改善，因此此刻应先写“阻塞相关肾后性氮质血症”。是否合并原发肾病，需要后续趋势和其他证据。">
                 <h3>3. 肌酐 7.2 能否直接诊断慢性肾病？</h3>
                 <div class="lab-options">
                   <button class="lab-option" data-correct="false">可以，只要肌酐高就是慢性肾病</button>
@@ -2832,6 +3069,7 @@
                 </div>
                 <div class="lab-feedback"></div>
               </article>
+              <div class="report-progress" data-report-progress="reportB">本报告完成 0/3 · 完成后显示标准小结</div>
             </div>
           </div>
           <article class="report-summary">
@@ -2935,14 +3173,17 @@
       <section id="client" class="panel">
         <div class="chat-shell">
           <article class="card">
-            <h2>宠主沟通模拟</h2>
+            <h2>赶时间的主人 · 3 轮短对话</h2>
             <div class="chat-log" id="chatLog">
               <div class="bubble owner">医生，我家公猫今天一直去猫砂盆，蹲很久也看不出尿，叫得很惨。能不能先开点消炎药？我今天时间有点紧。</div>
             </div>
-            <textarea id="doctorReply" placeholder="输入你准备对宠主说的话。重点：说明为什么需要立刻检查、风险是什么、检查目的是什么。"></textarea>
-            <div class="actions">
-              <button id="scoreReply" class="primary">提交沟通</button>
-              <button id="resetChat" class="secondary">重置模拟</button>
+            <div class="chat-compose">
+              <div class="chat-round"><b id="chatRoundLabel">第 1/3 轮</b><span id="replyHint">先回应风险与检查必要性</span></div>
+              <textarea id="doctorReply" placeholder="用 1～3 句话回应，不需要写成长篇解释。"></textarea>
+              <div class="actions">
+                <button id="scoreReply" class="primary">发送并进入下一轮</button>
+                <button id="resetChat" class="secondary">重置模拟</button>
+              </div>
             </div>
           </article>
 
@@ -2959,33 +3200,30 @@
         <div class="grid two">
           <article class="card">
             <h2>基础班复盘题</h2>
-            <ul>
-              <li>为什么“频繁进猫砂盆”第一步不是直接判断尿路感染？</li>
-              <li>公猫疑似尿闭时，为什么不能只让主人回家观察？</li>
-              <li>年轻猫 FLUTD 中，为什么特发性膀胱炎需要考虑压力和环境？</li>
-              <li>你会如何向主人解释尿检、血检、电解质和影像的不同目的？</li>
-            </ul>
+            <div class="review-form">
+              <div class="review-prompt"><label for="review1">1. 为什么“频繁进猫砂盆”不能直接判断为尿路感染？</label><textarea id="review1"></textarea></div>
+              <div class="review-prompt"><label for="review2">2. 公猫疑似尿闭时，为什么不能回家观察？</label><textarea id="review2"></textarea></div>
+              <div class="review-prompt"><label for="review3">3. 如何解释尿检、血检、电解质和影像各自回答的问题？</label><textarea id="review3"></textarea></div>
+              <button id="saveReview" class="primary">保存本机复盘</button>
+              <div id="reviewFeedback" class="feedback" aria-live="polite"></div>
+            </div>
           </article>
           <article class="card">
-            <h2>产品体验观察点</h2>
-            <ul>
-              <li>内容是否比普通文章更像临床带教？</li>
-              <li>连续病例是否能训练判断优先级和证据链？</li>
-              <li>宠主模拟是否贴近真实门诊压力？</li>
-              <li>这个模块是否适合扩展成系列课程？</li>
-            </ul>
+            <h2>我的错题本</h2>
+            <p>病例与化验中的错误会按错因归档，帮助你识别自己总是错在哪一层。</p>
+            <div id="wrongBook" class="wrongbook-list"></div>
+            <button id="clearWrongBook" class="secondary">清空错题记录</button>
           </article>
         </div>
         <article class="card">
-          <h2>下一版可增加</h2>
-          <div class="tag-row">
-            <span class="tag">错题本</span>
-            <span class="tag">病例随机变体</span>
-            <span class="tag">老师点评</span>
-            <span class="tag">更多宠主性格</span>
-            <span class="tag">化验错题本</span>
-            <span class="tag">SOAP 复盘报告</span>
+          <h2>同一主诉，信息一变，路径就要变</h2>
+          <p>不要记住某个病例的答案。比较下面三个变体，先说出第一优先级：</p>
+          <div id="variantChallenge" class="lab-options">
+            <button class="lab-option" data-variant="stable">母猫，仍有多个小尿团，精神稳定，近期新增猫</button>
+            <button class="lab-option" data-variant="blocked">公猫，12 小时无尿团，呕吐，膀胱大而紧</button>
+            <button class="lab-option" data-variant="infection">12 岁母猫，仍能排尿，有 CKD 和反复尿路感染史</button>
           </div>
+          <div id="variantFeedback" class="feedback" aria-live="polite"></div>
           <p class="disclaimer">内容提示：本体验版为基础学习原型，真实临床处置应结合医院规范、上级医生意见和动物具体情况。</p>
         </article>
       </section>
@@ -3001,7 +3239,11 @@
       caseScore: 0,
       answered: false,
       caseFinished: false,
-      completedSections: new Set(JSON.parse(localStorage.getItem('vetTrainerSections') || '[]')),
+      milestones: new Set(JSON.parse(localStorage.getItem('vetTrainerMilestones') || '[]')),
+      labAnswers: new Set(JSON.parse(localStorage.getItem('vetTrainerLabAnswers') || '[]')),
+      wrongBook: JSON.parse(localStorage.getItem('vetTrainerWrongBook') || '[]'),
+      communicationRound: 0,
+      communicationReplies: [],
       caseResults: savedCaseResults
     };
 
@@ -3028,7 +3270,7 @@
             choices: [
               ['有血尿，所以已经是细菌感染', false],
               ['属于下泌尿道症状，先确认尿量和阻塞风险', true],
-              ['精神正常，可以不做检查直接回家', false]
+              ['精神食欲正常且仍有尿团，可先按细菌性膀胱炎经验用药后复诊', false]
             ],
             feedback: '尿频、小尿团和血尿符合下泌尿道症状，但病因尚未确定。第一步仍是确认能否排尿、膀胱状态和全身情况。',
             tip: '先把“危险分层”和“病因判断”分开。',
@@ -3041,8 +3283,8 @@
             question: '还应优先补问哪组信息？',
             choices: [
               ['最后一次明确排尿、呕吐/沉郁、既往尿闭或复发史', true],
-              ['猫最喜欢哪种玩具和睡觉姿势', false],
-              ['只问猫粮品牌，不需要再问排尿', false]
+              ['先确认既往是否有便秘，再根据腹部用力决定是否检查尿路', false],
+              ['先确认饮食和饮水，排尿量可等体检时通过膀胱大小判断', false]
             ],
             feedback: '应激和资源冲突是重要线索，但急症筛查仍要完整：最后排尿、全身症状和既往阻塞史决定分层。',
             tip: '环境史很重要，但不能取代尿闭筛查。',
@@ -3155,7 +3397,7 @@
             question: '急诊问诊最需要迅速补齐什么？',
             choices: [
               ['最后一次明确排尿时间、症状进展、既往阻塞/用药和基础病', true],
-              ['幼年时最喜欢吃的零食', false],
+              ['先追问最近是否换粮或饮水减少，再决定是否需要急诊评估', false],
               ['完整行为问卷后再开始体检', false]
             ],
             feedback: '急诊问诊应简短但聚焦时间线、排尿证据、进展和既往风险；不能因问诊过长延误体检和稳定性评估。',
@@ -3224,7 +3466,7 @@
             stem: '主人问：“能不能先打一针，今晚带回家，明天再处理？”',
             question: '哪种解释最合适？',
             choices: [
-              ['可以，回家观察尿量即可', false],
+              ['可先镇痛并短时观察，若之后仍无尿再按阻塞处理', false],
               ['说明阻塞和高钾可能迅速危及生命，需要立即稳定、解除阻塞并住院监测；具体操作由有经验医师按流程实施', true],
               ['只告诉主人费用，不解释风险和目标', false]
             ],
@@ -3398,7 +3640,7 @@
             choices: [
               ['目前无完全阻塞证据，可按稳定的下泌尿道病例进一步确认感染', true],
               ['没有发热就排除细菌感染', false],
-              ['母猫不存在尿道阻塞风险，所以无需检查膀胱', false]
+              ['母猫完全阻塞概率较低，可把膀胱检查放到尿检之后', false]
             ],
             feedback: '无发热不能排除细菌性膀胱炎。当前稳定且能排尿，可以系统采样，但仍需关注基础病和上尿路线索。',
             tip: '体温正常不能代替尿培养。',
@@ -3453,7 +3695,7 @@
             question: '哪种回答最合适？',
             choices: [
               ['不建议自行重复用药；下次症状可能由不同病因或不同细菌引起，复发时应重新评估并按培养结果决定', true],
-              ['可以，所有尿频都是同一种感染', false],
+              ['若症状与上次相同，可先短期使用剩药，未改善再培养', false],
               ['只要症状消失就不需要关注基础病和复查', false]
             ],
             feedback: '抗菌药管理要避免剩药复用和经验性长期治疗。复发时重新确认病因，有助于避免漏诊非感染性 FLUTD 和减少耐药风险。',
@@ -3471,32 +3713,110 @@
     const progressBar = document.getElementById('progressBar');
     const bestScore = document.getElementById('bestScore');
 
-    function setTab(id) {
-      state.activeTab = id;
-      state.completedSections.add(id);
-      localStorage.setItem('vetTrainerSections', JSON.stringify([...state.completedSections]));
-      tabs.forEach(button => button.classList.toggle('active', button.dataset.tab === id));
-      navButtons.forEach(button => button.classList.toggle('active', button.dataset.jump === id));
-      panels.forEach(panel => panel.classList.toggle('active', panel.id === id));
+    const sectionOrder = ['overview', 'path', 'checklist', 'labs', 'quiz', 'client', 'review'];
+    const sectionTasks = {
+      overview: ['学习笔记 · 1/7', '建立 FLUTD 的知识框架', '先理解症状集合、尿闭急症、常见病因与证据边界，再进入病例训练。', '学习笔记'],
+      path: ['临床路径 · 2/7', '先判断能否排尿，再进入病因分支', '把危险分层变成接诊时可以重复执行的思考流程。', '临床路径'],
+      checklist: ['问诊体检 · 3/7', '确认排尿事实与急症信号', '按优先级完成问诊、膀胱触诊和全身状态评估。', '问诊体检'],
+      labs: ['化验解读 · 4/7', '从异常结果建立证据链', '先说最重要的异常、支持什么、不能证明什么，再决定下一步。', '化验解读'],
+      quiz: ['病例中心 · 5/7', '从主诉推进到工作诊断', '每个病例都要经过危险分层、检查选择、读单与沟通。', '病例中心'],
+      client: ['沟通练习 · 6/7', '公猫疑似尿闭 · 三轮沟通', '面对赶时间、担心费用和拒绝住院的主人，练习短而清楚的解释。', '宠主模拟'],
+      review: ['复盘 · 7/7', '识别自己总是错在哪一层', '完成主动回忆、查看错因，并用病例变体检验迁移能力。', '复盘']
+    };
+
+    function saveMilestones() {
+      localStorage.setItem('vetTrainerMilestones', JSON.stringify([...state.milestones]));
+    }
+
+    function markMilestone(id) {
+      state.milestones.add(id);
+      saveMilestones();
       updateProgress();
     }
 
+    function updateTaskHeader(id) {
+      const task = sectionTasks[id];
+      document.getElementById('taskEyebrow').textContent = task[0];
+      document.getElementById('taskTitle').textContent = task[1];
+      document.getElementById('taskLead').textContent = task[2];
+      const index = sectionOrder.indexOf(id);
+      document.getElementById('currentStepLabel').textContent = '当前环节 ' + (index + 1) + '/7';
+      document.getElementById('currentStepName').textContent = task[3];
+      const nextIndex = (index + 1) % sectionOrder.length;
+      const nextButton = document.getElementById('nextSection');
+      nextButton.dataset.target = sectionOrder[nextIndex];
+      nextButton.textContent = index === sectionOrder.length - 1 ? '回到：学习笔记' : '下一步：' + sectionTasks[sectionOrder[nextIndex]][3];
+    }
+
+    function setTab(id) {
+      state.activeTab = id;
+      tabs.forEach(button => button.classList.toggle('active', button.dataset.tab === id));
+      navButtons.forEach(button => button.classList.toggle('active', button.dataset.jump === id));
+      panels.forEach(panel => panel.classList.toggle('active', panel.id === id));
+      updateTaskHeader(id);
+      if (id === 'quiz') renderCase();
+      if (id === 'review') renderWrongBook();
+    }
+
     function updateProgress() {
-      const sectionProgress = Math.round((state.completedSections.size / 7) * 60);
+      trainingCases.forEach(item => {
+        if (state.caseResults[item.id]?.completed) state.milestones.add('case:' + item.id);
+      });
+      saveMilestones();
       const completedCases = trainingCases.filter(item => state.caseResults[item.id]?.completed).length;
-      const quizProgress = Math.round((completedCases / trainingCases.length) * 30);
-      const checklistProgress = document.querySelectorAll('input[type="checkbox"]:checked').length ? 10 : 0;
-      const total = Math.min(100, sectionProgress + quizProgress + checklistProgress);
+      const milestoneIds = ['overview', 'reportA', 'reportB', 'case:fic', 'case:obstruction', 'case:urolith', 'case:infection', 'communication'];
+      const completed = milestoneIds.filter(id => state.milestones.has(id)).length;
+      const total = Math.round((completed / milestoneIds.length) * 100);
       progressText.textContent = total + '%';
       progressBar.style.width = total + '%';
-      bestScore.textContent = completedCases ? completedCases + '/4' : '未完成';
+      bestScore.textContent = completedCases + '/4';
+      const overviewButton = document.getElementById('completeOverview');
+      if (overviewButton) {
+        overviewButton.textContent = state.milestones.has('overview') ? '学习笔记已完成' : '标记学习笔记已读';
+        overviewButton.disabled = state.milestones.has('overview');
+      }
+      updateOwnerTemplate();
     }
 
     tabs.forEach(button => button.addEventListener('click', () => setTab(button.dataset.tab)));
     navButtons.forEach(button => button.addEventListener('click', () => setTab(button.dataset.jump)));
-    document.querySelectorAll('input[type="checkbox"]').forEach(input => {
-      input.addEventListener('change', updateProgress);
-    });
+    document.getElementById('nextSection').addEventListener('click', event => setTab(event.currentTarget.dataset.target));
+    document.getElementById('completeOverview').addEventListener('click', () => markMilestone('overview'));
+
+    function updateOwnerTemplate() {
+      const unlocked = state.milestones.has('communication');
+      document.getElementById('ownerTemplateLocked').hidden = unlocked;
+      document.getElementById('ownerTemplateContent').hidden = !unlocked;
+    }
+
+    function addWrongAnswer(source, title, chosen, tag) {
+      const key = source + '|' + title + '|' + chosen;
+      if (state.wrongBook.some(item => item.key === key)) return;
+      state.wrongBook.unshift({ key, source, title, chosen, tag });
+      state.wrongBook = state.wrongBook.slice(0, 30);
+      localStorage.setItem('vetTrainerWrongBook', JSON.stringify(state.wrongBook));
+      renderWrongBook();
+    }
+
+    function renderWrongBook() {
+      const container = document.getElementById('wrongBook');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!state.wrongBook.length) {
+        container.innerHTML = '<div class="locked-content">还没有错题。病例和化验中答错的选项会自动出现在这里。</div>';
+        return;
+      }
+      state.wrongBook.forEach(item => {
+        const node = document.createElement('div');
+        node.className = 'wrongbook-item';
+        const title = document.createElement('b');
+        title.textContent = item.tag + ' · ' + item.title;
+        const source = document.createElement('span');
+        source.textContent = item.source + '｜你选择了：' + item.chosen;
+        node.append(title, source);
+        container.appendChild(node);
+      });
+    }
 
     const reportButtons = document.querySelectorAll('[data-report-target]');
     const reportCases = document.querySelectorAll('.report-case');
@@ -3513,7 +3833,17 @@
       });
     });
 
-    document.querySelectorAll('.lab-option').forEach(option => {
+    function updateReportProgress(reportId) {
+      const prefix = reportId === 'reportA' ? 'A' : 'B';
+      const count = [...state.labAnswers].filter(id => id.startsWith(prefix)).length;
+      const progress = document.querySelector('[data-report-progress="' + reportId + '"]');
+      progress.textContent = count >= 3 ? '本报告已完成 3/3 · 标准小结已解锁' : '本报告完成 ' + count + '/3 · 完成后显示标准小结';
+      const summary = document.querySelector('#' + reportId + ' .report-summary');
+      summary.classList.toggle('revealed', count >= 3 || state.milestones.has(reportId));
+      if (count >= 3) markMilestone(reportId);
+    }
+
+    document.querySelectorAll('.lab-question .lab-option').forEach(option => {
       option.addEventListener('click', () => {
         const question = option.closest('.lab-question');
         const options = question.querySelectorAll('.lab-option');
@@ -3523,13 +3853,22 @@
           item.disabled = true;
           if (item.dataset.correct === 'true') item.classList.add('correct');
         });
-        if (!isCorrect) option.classList.add('wrong');
+        if (!isCorrect) {
+          option.classList.add('wrong');
+          addWrongAnswer('化验报告', question.querySelector('h3').textContent, option.textContent, question.dataset.errorTag);
+        }
 
         const feedbackBox = question.querySelector('.lab-feedback');
-        feedbackBox.innerHTML = '<b>' + (isCorrect ? '判断正确' : '再看一次证据链') + '</b><br>' + question.dataset.feedback;
+        feedbackBox.innerHTML = '<b>' + (isCorrect ? '判断正确' : '错因：' + question.dataset.errorTag) + '</b><br>' + question.dataset.feedback;
         feedbackBox.classList.add('show');
+        state.labAnswers.add(question.dataset.questionId);
+        localStorage.setItem('vetTrainerLabAnswers', JSON.stringify([...state.labAnswers]));
+        updateReportProgress(question.closest('.report-case').id);
       });
     });
+
+    updateReportProgress('reportA');
+    updateReportProgress('reportB');
 
     const caseTitle = document.getElementById('caseTitle');
     const caseStem = document.getElementById('caseStem');
@@ -3645,6 +3984,11 @@
       stageLabel.textContent = stage.phase;
       questionText.textContent = stage.question;
       coachTip.textContent = stage.tip;
+      if (state.activeTab === 'quiz') {
+        document.getElementById('taskEyebrow').textContent = '病例 ' + (state.caseIndex + 1) + ' · ' + stage.phase;
+        document.getElementById('taskTitle').textContent = item.title + ' · ' + stage.title;
+        document.getElementById('taskLead').textContent = item.objective.replace('训练目标：', '');
+      }
       choices.innerHTML = '';
       stage.choices.forEach(([text, correct], index) => {
         const button = document.createElement('button');
@@ -3670,8 +4014,21 @@
         const choiceIndex = Number(choice.dataset.choiceIndex);
         if (stage.choices[choiceIndex][1]) choice.classList.add('correct');
       });
-      if (!correct) button.classList.add('wrong');
-      feedback.innerHTML = '<b>' + (correct ? '判断正确' : '这里要重新组织证据') + '</b><br>' + text;
+      const errorTagByPhase = {
+        '主诉判断': '危险分层',
+        '重点问诊': '信息优先级',
+        '体检分层': '危险分层',
+        '检查选择': '检查优先级',
+        '报告解读': '证据解释',
+        '工作诊断': '诊断过早',
+        '沟通管理': '沟通优先级'
+      };
+      const errorTag = errorTagByPhase[stage.phase] || '临床推理';
+      if (!correct) {
+        button.classList.add('wrong');
+        addWrongAnswer(currentCase().title, stage.title, button.textContent, errorTag);
+      }
+      feedback.innerHTML = '<b>' + (correct ? '判断正确' : '错因：' + errorTag) + '</b><br>' + text;
       feedback.classList.add('show');
       nextQuestion.disabled = false;
       updateQuizScore();
@@ -3692,8 +4049,7 @@
       };
       localStorage.setItem('vetTrainerCaseResults', JSON.stringify(state.caseResults));
       state.caseFinished = true;
-      state.completedSections.add('quiz');
-      localStorage.setItem('vetTrainerSections', JSON.stringify([...state.completedSections]));
+      markMilestone('case:' + item.id);
       caseCompleteText.textContent = '本次得分 ' + state.caseScore + '/7，历史最高 ' + state.caseResults[item.id].best + '/7。';
       caseResultGrid.innerHTML =
         '<div><b>核心能力</b><span>' + item.summary.focus + '</span></div>' +
@@ -3742,6 +4098,14 @@
     const scoreReply = document.getElementById('scoreReply');
     const resetChat = document.getElementById('resetChat');
     const commScore = document.getElementById('commScore');
+    const chatRoundLabel = document.getElementById('chatRoundLabel');
+    const replyHint = document.getElementById('replyHint');
+    const ownerPrompts = [
+      '医生，我家公猫今天一直去猫砂盆，蹲很久也看不出尿，叫得很惨。能不能先开点消炎药？我今天时间有点紧。',
+      '检查和导尿大概要多少钱？能不能先只做最便宜的一项，开药回家看看？',
+      '我不想让它住院，今晚先带回家观察一晚，明早再来行不行？'
+    ];
+    const roundHints = ['先回应风险与检查必要性', '解释检查顺序与费用优先级', '处理拒绝住院与延误风险'];
 
     function scoreCommunication(text) {
       const rules = [
@@ -3756,33 +4120,98 @@
       });
     }
 
+    function finishCommunication() {
+      const combined = state.communicationReplies.join(' ');
+      const result = scoreCommunication(combined);
+      const total = result.reduce((sum, item) => sum + item.score, 0);
+      commScore.innerHTML = '<p><b>三轮综合得分：' + total + '/100</b></p>' + result.map(item =>
+        '<div class="score-item"><span>' + item.name + '：' + item.score + '/25</span><div class="score-line"><span style="width:' + item.score * 4 + '%"></span></div></div>'
+      ).join('') + '<div class="better-lines"><b>可以直接复用的更好说法</b>' +
+        '<div>风险：公猫现在看不到尿，必须先按尿道阻塞急症排查，不能只按普通炎症开药。</div>' +
+        '<div>费用：我们先做会改变急症处理的检查，先确认膀胱、肾功能和电解质风险，再逐项说明必要性。</div>' +
+        '<div>拒绝住院：如果确认阻塞，回家观察会增加高钾、肾损伤和生命风险；我需要把当前风险和可选方案清楚告诉您。</div></div>';
+      markMilestone('communication');
+      scoreReply.textContent = '三轮沟通已完成';
+      scoreReply.disabled = true;
+      replyHint.textContent = '已完成，可重置后再次练习';
+    }
+
     scoreReply.addEventListener('click', () => {
       const text = doctorReply.value.trim();
       if (!text) {
-        commScore.innerHTML = '<p>先输入一段你准备对宠主说的话，再提交评分。</p>';
+        commScore.innerHTML = '<p>先用 1～3 句话回应这一轮主人，再继续。</p>';
         return;
       }
       const doctorBubble = document.createElement('div');
       doctorBubble.className = 'bubble doctor';
       doctorBubble.textContent = text;
       chatLog.appendChild(doctorBubble);
-      const result = scoreCommunication(text);
-      const total = result.reduce((sum, item) => sum + item.score, 0);
-      commScore.innerHTML = '<p><b>沟通得分：' + total + '/100</b></p>' + result.map(item =>
-        '<div class="score-item"><span>' + item.name + '：' + item.score + '/25</span><div class="score-line"><span style="width:' + item.score * 4 + '%"></span></div></div>'
-      ).join('') + '<p>建议模板：我理解您现在时间紧，但公猫如果尿不出来，可能不是普通炎症，而是尿道阻塞。我们需要先确认膀胱和排尿情况，并检查肾功能、电解质风险；如果确认没有阻塞，再根据尿检和情况讨论用药和回家护理。</p>';
-      state.completedSections.add('client');
-      localStorage.setItem('vetTrainerSections', JSON.stringify([...state.completedSections]));
-      updateProgress();
+      state.communicationReplies.push(text);
+      doctorReply.value = '';
+      if (state.communicationRound < 2) {
+        state.communicationRound += 1;
+        const ownerBubble = document.createElement('div');
+        ownerBubble.className = 'bubble owner';
+        ownerBubble.textContent = ownerPrompts[state.communicationRound];
+        chatLog.appendChild(ownerBubble);
+        chatRoundLabel.textContent = '第 ' + (state.communicationRound + 1) + '/3 轮';
+        replyHint.textContent = roundHints[state.communicationRound];
+        commScore.innerHTML = '<p>主人提出了新的现实阻力。继续用短句回应，最后统一评分。</p>';
+        chatLog.scrollTop = chatLog.scrollHeight;
+      } else {
+        finishCommunication();
+      }
     });
 
     resetChat.addEventListener('click', () => {
-      chatLog.innerHTML = '<div class="bubble owner">医生，我家公猫今天一直去猫砂盆，蹲很久也看不出尿，叫得很惨。能不能先开点消炎药？我今天时间有点紧。</div>';
+      state.communicationRound = 0;
+      state.communicationReplies = [];
+      chatLog.innerHTML = '<div class="bubble owner">' + ownerPrompts[0] + '</div>';
       doctorReply.value = '';
+      chatRoundLabel.textContent = '第 1/3 轮';
+      replyHint.textContent = roundHints[0];
+      scoreReply.textContent = '发送并进入下一轮';
+      scoreReply.disabled = false;
       commScore.innerHTML = '<p>提交后会从风险提示、检查解释、同理心、表达清晰度四个维度给反馈。</p>';
     });
 
+    const savedReview = JSON.parse(localStorage.getItem('vetTrainerReview') || '["","",""]');
+    ['review1', 'review2', 'review3'].forEach((id, index) => {
+      document.getElementById(id).value = savedReview[index] || '';
+    });
+    document.getElementById('saveReview').addEventListener('click', () => {
+      const answers = ['review1', 'review2', 'review3'].map(id => document.getElementById(id).value.trim());
+      localStorage.setItem('vetTrainerReview', JSON.stringify(answers));
+      const box = document.getElementById('reviewFeedback');
+      box.innerHTML = answers.every(Boolean)
+        ? '<b>复盘已保存在当前浏览器</b><br>检查你的答案是否包含：先确认能否排尿；感染需要证据而非症状猜测；各检查回答的问题不同。'
+        : '<b>已保存草稿</b><br>还有未完成的问题，补完后再用三个要点自查。';
+      box.classList.add('show');
+    });
+
+    document.getElementById('clearWrongBook').addEventListener('click', () => {
+      state.wrongBook = [];
+      localStorage.setItem('vetTrainerWrongBook', '[]');
+      renderWrongBook();
+    });
+
+    const variantAnswers = {
+      stable: '<b>非阻塞路径</b><br>先完成尿检与必要影像，FIC 可作为工作方向，但仍需排除尿石和感染。',
+      blocked: '<b>急症阻塞路径</b><br>无尿、呕吐和大而紧的膀胱改变了优先级，应先评估稳定性、电解质和解除阻塞风险。',
+      infection: '<b>感染证据路径</b><br>高龄、CKD 和复发史提高感染概率，应尽量在抗菌药前取得可解释样本并培养。'
+    };
+    document.querySelectorAll('[data-variant]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-variant]').forEach(item => item.classList.toggle('correct', item === button));
+        const box = document.getElementById('variantFeedback');
+        box.innerHTML = variantAnswers[button.dataset.variant];
+        box.classList.add('show');
+      });
+    });
+
     renderCase();
+    renderWrongBook();
+    updateTaskHeader('overview');
     updateProgress();
   </script>
 </body>
