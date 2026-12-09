@@ -8,16 +8,19 @@
     :root {
       --ink: #17201b;
       --muted: #667169;
-      --line: #d9e1dc;
-      --paper: #fbfcf8;
-      --soft: #eef5ef;
+      --line: #d6dfda;
+      --paper: #f3f6f4;
+      --soft: #e8f2ed;
       --mint: #2f7d61;
       --mint-dark: #1f5a46;
+      --rail: #2f594b;
+      --rail-deep: #284b40;
+      --mint-light: #9bd6b8;
       --amber: #c98723;
       --coral: #b65045;
       --blue: #2d6d91;
       --white: #ffffff;
-      --shadow: 0 12px 32px rgba(28, 52, 42, .10);
+      --shadow: 0 8px 24px rgba(28, 52, 42, .08);
       --radius: 8px;
     }
 
@@ -50,16 +53,17 @@
     }
 
     .rail {
-      background: #10271f;
+      background: var(--rail);
       color: #f7fff9;
-      padding: 28px 22px;
+      padding: 24px 20px;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 18px;
+      border-right: 1px solid rgba(255, 255, 255, .12);
     }
 
     .brand {
@@ -79,12 +83,12 @@
     }
 
     .rail-visual {
-      flex: 0 0 146px;
-      height: 146px;
+      flex: 0 0 126px;
+      height: 126px;
       margin: -4px 0;
       overflow: hidden;
       border-radius: var(--radius);
-      background: #10271f;
+      background: var(--rail);
     }
 
     .rail-visual img {
@@ -93,6 +97,7 @@
       height: 100%;
       object-fit: contain;
       object-position: center;
+      transform: scale(1.16);
     }
 
     .module-switch {
@@ -104,7 +109,7 @@
       display: block;
       border: 1px solid rgba(255, 255, 255, .14);
       border-radius: var(--radius);
-      padding: 9px 11px;
+      padding: 8px 10px 8px 12px;
       color: rgba(247, 255, 249, .72);
       text-decoration: none;
       font-size: 12px;
@@ -113,8 +118,13 @@
     .module-switch a:hover,
     .module-switch a.active {
       color: #fff;
-      background: rgba(255, 255, 255, .11);
-      border-color: rgba(255, 255, 255, .24);
+      background: rgba(255, 255, 255, .14);
+      border-color: rgba(255, 255, 255, .30);
+    }
+
+    .module-switch a.active {
+      border-left: 4px solid var(--mint-light);
+      padding-left: 9px;
     }
 
     .module-switch a b {
@@ -125,7 +135,7 @@
 
     .progress-box {
       border: 1px solid rgba(255, 255, 255, .16);
-      background: rgba(255, 255, 255, .06);
+      background: rgba(20, 48, 39, .20);
       border-radius: var(--radius);
       padding: 15px;
     }
@@ -149,7 +159,7 @@
       display: block;
       height: 100%;
       width: 0%;
-      background: #79c79d;
+      background: var(--mint-light);
       transition: width .25s ease;
     }
 
@@ -170,7 +180,7 @@
     .nav button.active,
     .nav button:hover {
       color: #ffffff;
-      background: rgba(255, 255, 255, .11);
+      background: rgba(255, 255, 255, .15);
     }
 
     .rail-note {
@@ -182,7 +192,7 @@
     }
 
     main {
-      padding: 30px;
+      padding: 28px 32px 44px;
       display: grid;
       gap: 20px;
       align-content: start;
@@ -193,6 +203,7 @@
       justify-content: space-between;
       gap: 20px;
       align-items: flex-start;
+      padding-bottom: 4px;
     }
 
     .title-block {
@@ -208,7 +219,7 @@
 
     h1 {
       margin: 0 0 10px;
-      font-size: 34px;
+      font-size: 32px;
       line-height: 1.16;
       letter-spacing: 0;
     }
@@ -223,15 +234,16 @@
       min-width: 220px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: var(--shadow);
+      background: #f1f7fa;
+      border-color: #d4e2e9;
+      box-shadow: 0 6px 18px rgba(37, 88, 116, .08);
       padding: 16px;
     }
 
     .status-card b {
       display: block;
       font-size: 26px;
-      color: var(--mint-dark);
+      color: var(--blue);
     }
 
     .status-card span {
@@ -381,7 +393,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px;
+      padding: 19px;
     }
 
     .card h2,
@@ -391,7 +403,7 @@
     }
 
     .card h2 {
-      font-size: 22px;
+      font-size: 20px;
     }
 
     .card h3 {
@@ -946,6 +958,7 @@
       fill: var(--muted);
       font-size: 13px;
       font-weight: 700;
+      box-shadow: 0 3px 10px rgba(28, 52, 42, .06);
     }
 
     .flow-svg .node {
@@ -999,7 +1012,8 @@
       border: 1px solid var(--line);
       background: #fff;
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 17px 18px;
+      box-shadow: 0 2px 8px rgba(28, 52, 42, .035);
       display: grid;
       gap: 10px;
     }
@@ -1160,8 +1174,9 @@
       justify-content: space-between;
       gap: 16px;
       padding: 14px 16px;
-      background: #f1f5f2;
+      background: #eff5f7;
       border-bottom: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
     }
 
     .report-head b {
@@ -1218,6 +1233,7 @@
       border-radius: var(--radius);
       background: #fff;
       padding: 14px;
+      box-shadow: 0 3px 12px rgba(28, 52, 42, .045);
     }
 
     .lab-question h3 {
@@ -1442,6 +1458,7 @@
     .primary {
       color: #fff;
       background: var(--mint);
+      box-shadow: 0 4px 12px rgba(47, 125, 97, .16);
     }
 
     .primary:hover {
@@ -1455,7 +1472,7 @@
     }
 
     .coach {
-      background: #17201b;
+      background: var(--rail-deep);
       color: #fff;
       border-radius: var(--radius);
       padding: 16px;
@@ -1482,7 +1499,7 @@
       display: grid;
       gap: 7px;
       align-content: start;
-      min-height: 128px;
+      min-height: 112px;
       padding: 13px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -1500,6 +1517,19 @@
       border: 2px solid var(--mint);
       background: #f1f8f4;
       padding: 12px;
+      box-shadow: 0 6px 16px rgba(47, 125, 97, .10);
+    }
+
+    .case-select:nth-child(2) {
+      border-top: 3px solid var(--coral);
+    }
+
+    .case-select:nth-child(3) {
+      border-top: 3px solid var(--amber);
+    }
+
+    .case-select:nth-child(4) {
+      border-top: 3px solid var(--blue);
     }
 
     .case-select.complete::after {
@@ -1669,7 +1699,7 @@
 
     .record-head {
       padding: 14px;
-      background: #17201b;
+      background: var(--rail-deep);
       color: #fff;
     }
 
@@ -1841,7 +1871,7 @@
     .score-line span {
       display: block;
       height: 100%;
-      background: #79c79d;
+      background: var(--mint-light);
     }
 
     .checklist {
@@ -1935,26 +1965,45 @@
 
     @media (max-width: 560px) {
       .rail {
-        padding: 18px 16px;
-        gap: 14px;
+        padding: 14px 15px;
+        gap: 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 104px;
+        align-items: center;
+      }
+
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+      }
+
+      .brand strong {
+        font-size: 20px;
       }
 
       .rail-visual {
-        flex-basis: 156px;
-        width: 100%;
-        height: 156px;
+        grid-column: 2;
+        grid-row: 1;
+        width: 104px;
+        height: 86px;
         margin: 0;
       }
 
       .module-switch {
+        grid-column: 1 / -1;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
+        gap: 5px;
       }
 
       .module-switch a {
-        min-height: 68px;
-        padding: 8px;
+        min-height: 52px;
+        padding: 7px 8px;
         font-size: 11px;
+      }
+
+      .module-switch a.active {
+        padding-left: 6px;
       }
 
       .module-switch a b {
@@ -1962,7 +2011,16 @@
       }
 
       .progress-box {
-        padding: 12px;
+        grid-column: 1 / -1;
+        padding: 9px 11px;
+      }
+
+      .progress-top {
+        margin-bottom: 6px;
+      }
+
+      .progress-note {
+        margin-top: 5px;
       }
 
       .nav {
@@ -1970,13 +2028,41 @@
       }
 
       .rail-note {
-        margin-top: 0;
-        padding-top: 10px;
-        font-size: 11px;
+        display: none;
+      }
+
+      main {
+        padding: 17px 15px 36px;
+        gap: 14px;
+      }
+
+      .topbar {
+        gap: 12px;
       }
 
       h1 {
-        font-size: 26px;
+        font-size: 25px;
+        margin-bottom: 7px;
+      }
+
+      .lead {
+        font-size: 14px;
+      }
+
+      .status-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 58px;
+        padding: 10px 13px;
+      }
+
+      .status-card b {
+        font-size: 23px;
+      }
+
+      .status-card span {
+        text-align: right;
       }
 
       .tabs {
@@ -2005,8 +2091,8 @@
       .tabs button {
         width: 100%;
         min-width: 0;
-        height: 48px;
-        min-height: 48px;
+        height: 44px;
+        min-height: 44px;
         padding: 6px 4px;
         border-radius: var(--radius);
         font-size: 12px;
@@ -2080,6 +2166,11 @@
         grid-template-columns: 1fr;
       }
 
+      .card,
+      .note-block {
+        padding: 15px;
+      }
+
       .tree-branches::before,
       .tree-path::before {
         display: none;
@@ -2113,6 +2204,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="design.css?v=2">
 </head>
 <body style="visibility:hidden">
   <div class="app">
@@ -2123,7 +2215,7 @@
       </div>
 
       <figure class="rail-visual">
-        <img src="vet-companions.png" alt="一只金色幼犬与一只灰白虎斑猫并肩坐着">
+        <img src="vet-companions-light.jpg?v=1" alt="一只金色幼犬与一只灰白虎斑猫并肩坐着">
       </figure>
 
       <div class="module-switch" aria-label="课程切换">
@@ -3781,6 +3873,7 @@
     renderCase();
     updateProgress();
   </script>
-  <script src="cpv-module.js?v=course-2"></script>
+  <script src="cpv-module.js?v=design-2"></script>
+  <script src="design.js?v=2" defer></script>
 </body>
 </html>

@@ -88,7 +88,7 @@
       margin: -4px 0;
       overflow: hidden;
       border-radius: var(--radius);
-      background: transparent;
+      background: var(--rail);
     }
 
     .rail-visual img {
@@ -2337,6 +2337,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="design.css?v=2">
 </head>
 <body>
   <div class="app">
@@ -2347,7 +2348,7 @@
       </div>
 
       <figure class="rail-visual">
-        <img src="vet-companions.png?v=1" alt="一只金色幼犬与一只灰白虎斑猫并肩坐着">
+        <img src="vet-companions-light.jpg?v=1" alt="一只金色幼犬与一只灰白虎斑猫并肩坐着">
       </figure>
 
       <div class="module-switch" aria-label="课程切换">
@@ -4214,5 +4215,6 @@
     updateTaskHeader('overview');
     updateProgress();
   </script>
+  <script src="design.js?v=2" defer></script>
 </body>
 </html>

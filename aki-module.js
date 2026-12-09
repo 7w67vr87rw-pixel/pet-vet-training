@@ -9,7 +9,7 @@
     </div>
 
     <figure class="rail-visual">
-      <img src="vet-companions.png" alt="一只金色幼犬与一只灰白虎斑猫并肩坐着">
+      <img src="vet-companions-light.jpg?v=1" alt="一只金色幼犬与一只灰白虎斑猫并肩坐着">
     </figure>
 
     <div class="module-switch" aria-label="课程切换">
