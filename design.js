@@ -20,3 +20,32 @@
     centerActive('.tabs', 'button.active', false);
   });
 })();
+
+// 桌面端模块列表：默认只显示当前模块，点“全部模块”展开或收起。
+(() => {
+  const list = document.querySelector('.rail .module-switch');
+  const links = list ? list.querySelectorAll('a') : [];
+  if (!list || links.length < 2 || !list.querySelector('a.active')) return;
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'module-toggle';
+  toggle.setAttribute('aria-expanded', 'false');
+
+  const label = document.createElement('span');
+  label.textContent = '课程模块';
+  const action = document.createElement('span');
+  action.className = 'module-toggle-action';
+  toggle.append(label, action);
+
+  const render = open => {
+    list.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    action.textContent = open ? '收起' : '全部 ' + links.length + ' 个';
+  };
+
+  toggle.addEventListener('click', () => render(!list.classList.contains('open')));
+  list.classList.add('is-collapsible');
+  list.prepend(toggle);
+  render(false);
+})();
