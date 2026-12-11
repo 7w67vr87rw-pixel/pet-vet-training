@@ -173,57 +173,51 @@ body {
 }
 
 /*
- * 模块列表折叠（桌面端）：平时只显示当前模块，点“全部模块”展开。
+ * 模块列表折叠：平时只显示当前模块，点“全部 N 个”展开。
  * 按钮由 design.js 加入；脚本没加载时列表照常全部显示。
  */
 .module-toggle {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 2px 6px 2px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
-@media (min-width: 981px) {
-  .module-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 2px 6px 2px 10px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.6;
-  }
+.module-toggle:hover {
+  color: var(--ink);
+}
 
-  .module-toggle:hover {
-    color: var(--ink);
-  }
+.module-toggle-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mint-dark);
+}
 
-  .module-toggle-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--mint-dark);
-  }
+.module-toggle-action::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .18s ease;
+}
 
-  .module-toggle-action::after {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: translateY(-2px) rotate(45deg);
-    transition: transform .18s ease;
-  }
+.module-switch.open .module-toggle-action::after {
+  transform: translateY(1px) rotate(-135deg);
+}
 
-  .module-switch.open .module-toggle-action::after {
-    transform: translateY(1px) rotate(-135deg);
-  }
-
-  .module-switch.is-collapsible:not(.open) a:not(.active) {
-    display: none;
-  }
+.module-switch.is-collapsible:not(.open) a:not(.active) {
+  display: none;
 }
 
 .progress-box {
@@ -956,6 +950,249 @@ a:focus-visible {
   }
 
   .desktop-stepbar {
+    display: none;
+  }
+}
+
+/*
+ * 手机端（design.js 加载后）：
+ * 模块列表竖排并收起，只显示当前模块；
+ * 环节横条换成屏幕底部的“上一步 / 当前环节 / 下一步”。
+ */
+.step-dock,
+.step-dock-backdrop {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .module-switch.is-collapsible {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .module-switch.is-collapsible .module-toggle {
+    padding: 0 2px;
+  }
+
+  .module-switch.is-collapsible a,
+  .module-switch.is-collapsible a.active {
+    padding: 8px 12px 8px 30px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .module-switch.is-collapsible a::before {
+    top: 14px;
+  }
+
+  .has-step-dock .tabs {
+    display: none;
+  }
+
+  .has-step-dock main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .step-dock {
+    display: block;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 60;
+  }
+
+  .step-dock-bar {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .92);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    backdrop-filter: saturate(160%) blur(16px);
+    box-shadow: 0 10px 30px rgba(15, 27, 45, .14);
+  }
+
+  .step-dock-prev,
+  .step-dock-current,
+  .step-dock-next {
+    height: 46px;
+    border-radius: 13px;
+    font: inherit;
+  }
+
+  .step-dock-prev {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .step-dock-prev::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateX(2px) rotate(45deg);
+  }
+
+  .step-dock-current {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  .step-dock-current::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(2px) rotate(-135deg);
+    transition: transform .18s ease;
+  }
+
+  .step-dock.open .step-dock-current::after {
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .step-dock-count {
+    flex: 0 0 auto;
+    color: var(--mint-dark);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-dock-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+  }
+
+  .step-dock-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px 0 18px;
+    border: 0;
+    background: var(--grad);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(13, 148, 136, .26);
+  }
+
+  .step-dock-next::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-top: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .step-dock-prev:disabled,
+  .step-dock-next:disabled {
+    opacity: .4;
+    box-shadow: none;
+  }
+
+  .step-sheet {
+    display: grid;
+    gap: 2px;
+    max-height: min(420px, 60vh);
+    margin-bottom: 8px;
+    padding: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 16px 40px rgba(15, 27, 45, .18);
+  }
+
+  .step-sheet[hidden] {
+    display: none;
+  }
+
+  .step-sheet-title {
+    padding: 6px 10px 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .step-sheet-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .step-sheet-num {
+    flex: 0 0 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef2f6;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .step-sheet-item.current {
+    background: var(--soft);
+    color: var(--mint-dark);
+  }
+
+  .step-sheet-item.current .step-sheet-num {
+    background: var(--grad);
+    color: #fff;
+  }
+
+  .step-dock-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(15, 27, 45, .28);
+  }
+
+  .step-dock-backdrop[hidden] {
     display: none;
   }
 }

@@ -49,3 +49,102 @@
   list.prepend(toggle);
   render(false);
 })();
+
+// 手机端底部环节条：上一步 / 当前环节（点开看全部）/ 下一步。
+// 只负责点页面原有的环节按钮，切换逻辑仍由各页面自己处理。
+(() => {
+  const tabsRow = document.querySelector('.tabs');
+  const tabs = tabsRow ? [...tabsRow.querySelectorAll('button[data-tab]')] : [];
+  if (tabs.length < 2) return;
+
+  const steps = tabs.map(button => ({ id: button.dataset.tab, name: button.textContent.trim(), button }));
+  const total = steps.length;
+  const make = (tag, className, text) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  const dock = make('nav', 'step-dock');
+  dock.setAttribute('aria-label', '学习环节');
+
+  const sheet = make('div', 'step-sheet');
+  sheet.id = 'stepSheet';
+  sheet.hidden = true;
+  sheet.append(make('div', 'step-sheet-title', '全部 ' + total + ' 个环节'));
+  const sheetItems = steps.map((step, index) => {
+    const item = make('button', 'step-sheet-item');
+    item.type = 'button';
+    item.append(make('span', 'step-sheet-num', String(index + 1)), make('span', 'step-sheet-name', step.name));
+    item.addEventListener('click', () => go(index));
+    sheet.append(item);
+    return item;
+  });
+
+  const bar = make('div', 'step-dock-bar');
+  const prev = make('button', 'step-dock-prev');
+  prev.type = 'button';
+  prev.setAttribute('aria-label', '上一步');
+  const current = make('button', 'step-dock-current');
+  current.type = 'button';
+  current.setAttribute('aria-controls', sheet.id);
+  current.setAttribute('aria-expanded', 'false');
+  const count = make('span', 'step-dock-count');
+  const name = make('b', 'step-dock-name');
+  current.append(count, name);
+  const next = make('button', 'step-dock-next', '下一步');
+  next.type = 'button';
+  bar.append(prev, current, next);
+  dock.append(sheet, bar);
+
+  const backdrop = make('div', 'step-dock-backdrop');
+  backdrop.hidden = true;
+
+  const activeIndex = () => Math.max(0, steps.findIndex(step => step.button.classList.contains('active')));
+
+  const setOpen = open => {
+    sheet.hidden = !open;
+    backdrop.hidden = !open;
+    current.setAttribute('aria-expanded', String(open));
+    dock.classList.toggle('open', open);
+  };
+
+  const render = () => {
+    const index = activeIndex();
+    count.textContent = index + 1 + '/' + total;
+    name.textContent = steps[index].name;
+    prev.disabled = index === 0;
+    next.disabled = index === total - 1;
+    sheetItems.forEach((item, i) => {
+      item.classList.toggle('current', i === index);
+      if (i === index) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+  };
+
+  function go(index) {
+    setOpen(false);
+    if (index < 0 || index >= total) return;
+    steps[index].button.click();
+    // 切换后从新环节的开头读起
+    const panel = document.getElementById(steps[index].id);
+    if (panel) window.scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + window.scrollY - 12) });
+  }
+
+  prev.addEventListener('click', () => go(activeIndex() - 1));
+  next.addEventListener('click', () => go(activeIndex() + 1));
+  current.addEventListener('click', () => setOpen(sheet.hidden));
+  backdrop.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !sheet.hidden) setOpen(false);
+  });
+  window.matchMedia('(min-width: 981px)').addEventListener('change', () => setOpen(false));
+
+  // 页面里其他按钮切换环节时，底部条跟着更新
+  new MutationObserver(render).observe(tabsRow, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  document.body.append(backdrop, dock);
+  document.body.classList.add('has-step-dock');
+  render();
+})();
