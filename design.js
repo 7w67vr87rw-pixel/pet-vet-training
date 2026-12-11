@@ -104,6 +104,7 @@
   const activeIndex = () => Math.max(0, steps.findIndex(step => step.button.classList.contains('active')));
 
   const setOpen = open => {
+    if (open) setCompact(false);
     sheet.hidden = !open;
     backdrop.hidden = !open;
     current.setAttribute('aria-expanded', String(open));
@@ -130,7 +131,55 @@
     // 切换后从新环节的开头读起
     const panel = document.getElementById(steps[index].id);
     if (panel) window.scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + window.scrollY - 12) });
+    ignoreScrollUntil = Date.now() + 400;
+    setCompact(false);
   }
+
+  // 像 Safari / X 一样：往下读时缩成小胶囊，往回滑、到顶部或到底部时恢复
+  let compact = false;
+  let ignoreScrollUntil = 0;
+  let lastY = window.scrollY;
+  let travel = 0;
+  const setCompact = value => {
+    if (value && !sheet.hidden) return;
+    if (compact === value) return;
+    compact = value;
+    dock.classList.toggle('compact', value);
+  };
+
+  const phone = window.matchMedia('(max-width: 980px)');
+  const onScroll = () => {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const delta = y - lastY;
+    lastY = y;
+    if (Date.now() < ignoreScrollUntil || !phone.matches) return;
+    // iOS 回弹时 scrollY 会超出范围，不算方向
+    if (y < 80 || y >= max - 40) return setCompact(false);
+    if (y < 0 || y > max) return;
+    // 同方向累计滑动一段距离才切换，避免手指轻微抖动导致闪烁
+    travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+    if (travel > 24) setCompact(true);
+    else if (travel < -16) setCompact(false);
+  };
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      onScroll();
+    });
+  }, { passive: true });
+
+  // 小胶囊状态下点一下只负责展开，不触发里面的按钮
+  bar.addEventListener('click', event => {
+    if (!compact) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setCompact(false);
+  }, true);
 
   prev.addEventListener('click', () => go(activeIndex() - 1));
   next.addEventListener('click', () => go(activeIndex() + 1));
